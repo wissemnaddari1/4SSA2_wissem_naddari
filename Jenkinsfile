@@ -1,8 +1,6 @@
 pipeline {
     agent any
 
-    // Les noms correspondent à la configuration faite dans
-    // Administrer Jenkins > Tools (Atelier 3) : JAVA_HOME et M2_HOME
     tools {
         jdk 'JAVA_HOME'
         maven 'M2_HOME'
