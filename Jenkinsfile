@@ -11,24 +11,22 @@ pipeline {
             steps {
                 git branch: 'main',
                     credentialsId: 'github-credentials',
-                    url: 'https://github.com/VOTRE_COMPTE/VOTRE_DEPOT.git'
+                    url: 'https://github.com/wissemnaddari1/4SSA2_wissem_naddari.git'
             }
         }
 
         stage('Génération du livrable') {
             steps {
-                sh 'mvn clean package -DskipTests'
+                dir('backend') {
+                    sh 'mvn clean package -DskipTests'
+                }
             }
         }
     }
 
     post {
         success {
-            archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
-            echo 'Build réussi : le .jar est dans target/'
-        }
-        failure {
-            echo 'Build en échec : consulter la Console Output'
+            archiveArtifacts artifacts: 'backend/target/*.jar', fingerprint: true
         }
     }
 }
