@@ -23,7 +23,8 @@ pipeline {
                         // Nom complet du plugin : Maven 3.6.3 ne resout pas le prefixe "sonar:"
                         // Guillemets simples ''' : le token n'est jamais interpole par Groovy
                         sh '''
-                            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
+                            mvn test org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
+                              -Dtest='!BackendApplicationTests' -Dsurefire.failIfNoSpecifiedTests=false \
                               -Dsonar.projectKey=atelier-docker \
                               -Dsonar.host.url=http://192.168.204.129:9000 \
                               -Dsonar.token=$SONAR_TOKEN
